@@ -1,0 +1,32 @@
+# ===== 构建产物 =====
+# Java / Maven
+fuintBackend/**/target/
+*.class
+*.jar
+!fuintBackend/**/src/**/*.jar
+
+# Node / Uniapp
+node_modules/
+fuintUniapp/unpackage/
+fuintUniapp/dist/
+fuintUniapp/.hbuilderx/
+*.log
+
+# 前端构建
+fuintAdmin/dist/
+fuintCashier/dist/
+fuintCashier/release/
+fuintCashier/build/*.yml
+fuintCashier/build/*.blockmap
+fuintCashier/build/*.exe
+
+# IDE / 系统
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 临时
+.push-tmp/
+*.tmp
