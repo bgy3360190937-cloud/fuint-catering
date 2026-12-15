@@ -1,0 +1,269 @@
+/* 智友调度数智秘书 - 日程创建卡片样式
+ * 前端外部文件，供 YonBIP 脚本管理上传使用
+ */
+
+.scc-card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 460px;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei",
+    "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #1f2329;
+  background: #fff;
+  border: 1px solid #e5e6eb;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(31, 35, 41, 0.06);
+}
+
+.scc-card *,
+.scc-card *::before,
+.scc-card *::after {
+  box-sizing: border-box;
+}
+
+/* ===== 卡片标题：思某程 / AI 助手输出标签 ===== */
+.scc-ai-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: #646a73;
+  cursor: pointer;
+  user-select: none;
+}
+
+.scc-ai-header::before {
+  content: "AI";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #165dff, #7b61ff);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  flex: none;
+}
+
+.scc-ai-header .scc-caret {
+  color: #c9cdd4;
+  font-size: 12px;
+  margin-left: 2px;
+}
+
+/* ===== 卡片主体 ===== */
+.scc-body {
+  border-top: 1px solid #f2f3f5;
+  background: #fff;
+}
+
+.scc-row {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 16px;
+  border-bottom: 1px solid #f2f3f5;
+}
+
+.scc-row:last-child {
+  border-bottom: none;
+}
+
+.scc-row-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-right: 10px;
+  color: #4e5969;
+  font-size: 15px;
+  line-height: 16px;
+  text-align: center;
+}
+
+.scc-row-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #1f2329;
+}
+
+.scc-row-value {
+  flex: none;
+  margin-left: 8px;
+  color: #86909c;
+  font-size: 13px;
+}
+
+.scc-row-arrow {
+  flex: none;
+  margin-left: 8px;
+  color: #c9cdd4;
+  font-size: 14px;
+}
+
+.scc-row-clickable {
+  cursor: pointer;
+}
+
+.scc-row-clickable:hover {
+  background: #f7f8fa;
+}
+
+.scc-row-clickable:hover .scc-row-arrow {
+  color: #86909c;
+}
+
+/* ===== 日程时间段 ===== */
+.scc-slot-wrap {
+  padding: 12px 16px 14px;
+  border-bottom: 1px solid #f2f3f5;
+}
+
+.scc-slot-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1f2329;
+  margin-bottom: 8px;
+}
+
+.scc-slot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid #bedaff;
+  border-radius: 4px;
+  background: #e8f3ff;
+  color: #165dff;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.scc-slot:hover {
+  background: #d7e9ff;
+}
+
+.scc-slot.free {
+  border-color: #a3d9a5;
+  background: #e8ffea;
+  color: #00b42a;
+}
+
+.scc-slot-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scc-slot-status {
+  flex: none;
+  font-size: 12px;
+  color: #165dff;
+}
+
+.scc-slot.free .scc-slot-status {
+  color: #00b42a;
+}
+
+/* ===== 操作按钮区 ===== */
+.scc-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 16px 16px;
+}
+
+.scc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 16px;
+  border: 1px solid #e5e6eb;
+  border-radius: 4px;
+  background: #fff;
+  color: #4e5969;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.2s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.scc-btn:hover {
+  color: #165dff;
+  border-color: #165dff;
+  background: #f2f7ff;
+}
+
+.scc-btn:active {
+  background: #e8f3ff;
+}
+
+.scc-btn--primary {
+  border: none;
+  background: #f53f3f;
+  color: #fff;
+  font-weight: 500;
+}
+
+.scc-btn--primary:hover {
+  background: #f75959;
+  color: #fff;
+}
+
+.scc-btn--primary:active {
+  background: #e83a3a;
+}
+
+.scc-btn:disabled,
+.scc-btn--primary:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* ===== 底部反馈栏 ===== */
+.scc-feedback {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 16px 10px;
+  border-top: 1px solid #f2f3f5;
+  color: #c9cdd4;
+  font-size: 16px;
+}
+
+.scc-feedback-item {
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.scc-feedback-item:hover {
+  color: #86909c;
+}
+
+.scc-feedback-item.active {
+  color: #165dff;
+}
+
+@media (max-width: 480px) {
+  .scc-card {
+    max-width: none;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+}
