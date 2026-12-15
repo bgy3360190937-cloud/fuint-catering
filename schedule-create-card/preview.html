@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智友调度数智秘书 - 日程创建卡片（预览）</title>
+  <link rel="stylesheet" href="./schedule-create-card.css" />
+  <style>
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      background: #f2f3f5;
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .preview-wrap {
+      max-width: 460px;
+      margin: 0 auto;
+    }
+    .preview-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1f2329;
+      margin-bottom: 12px;
+    }
+    .preview-log {
+      max-width: 460px;
+      margin: 24px auto 0;
+      padding: 12px 16px;
+      background: #fff;
+      border: 1px dashed #c9cdd4;
+      border-radius: 6px;
+      font-size: 12px;
+      color: #646a73;
+      min-height: 24px;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="preview-wrap">
+    <div class="preview-title">智友调度数智秘书 - 日程创建卡片（点击按钮查看回调）</div>
+    <div id="card-container"></div>
+  </div>
+  <div class="preview-log" id="preview-log">等待交互…</div>
+
+  <script src="./schedule-create-card.js"></script>
+  <script>
+    // 在浏览器环境（无 module）下直接使用全局 ScheduleCreateCard
+    var container = document.getElementById("card-container");
+    var log = document.getElementById("preview-log");
+
+    window.ScheduleCreateCard.mount(container, {
+      data: {
+        title: "开会讨论智能体构建",
+        organizer: "雷蒙宇",
+        memberCount: 1,
+        location: "1C110",
+        locationOnline: false,
+        meetingType: "无视频会议",
+        dateText: "11-21（周五）",
+        timeText: "10:00~11:00",
+        slotStatus: "均可参会",
+        slotFree: false
+      },
+      onCreate: function (payload) {
+        log.textContent = "回调 onCreate：\n" + JSON.stringify(payload, null, 2);
+      }
+    });
+  </script>
+</body>
+</html>
